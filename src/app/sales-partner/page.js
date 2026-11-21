@@ -11,7 +11,7 @@ export const metadata = {
 
 const perks = [
   "Doors, Windows, Window Blinds & Printed Wallpapers — one supplier",
-  "Hundreds of fabrics and ready e-catalogues",
+  "Hundreds of fabrics and ready brochures",
   "Custom fabrication & manufacturer pricing",
   "Installation guidance and technical support",
 ];

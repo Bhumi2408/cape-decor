@@ -14,7 +14,7 @@ export const company = {
     landmark: "Near Metro Pillar No. 531",
   },
   phones: ["+91 99109 56666", "+91 88269 12666"],
-  emails: ["info@capedecor.com", "info.capedecor@gmail.com"],
+  emails: ["info@capedecor.com"],
   whatsapp: "918826912666",
   social: {
     facebook: "https://www.facebook.com/capedecor/",
@@ -35,35 +35,14 @@ export const whatsappHref = (text = "Hello Cape Decor, I'd like to know more abo
 
 const img = (name) => `/products/${name}`;
 
-// Turns a PDF file name into a clean, title-cased label,
-// e.g. "casanova_collection_Roller_blind.pdf" → "Casanova Collection Roller Blind".
-const catalogueLabel = (path) =>
-  path
-    .split("/")
-    .pop()
-    .replace(/\.pdf$/i, "")
-    .replace(/-min$/i, "")
-    .replace(/^VERTICAL_E-CATALOG\((.*)\)$/i, "$1")
-    .replace(/[_,-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase()
-    .replace(/(^|\s)([a-z])/g, (_, sp, ch) => sp + ch.toUpperCase())
-    .replace(/\bCustomized\b/g, "Customised");
-
-// `options.label` overrides the name. Taking an options object (not a plain
-// second argument) keeps `.map(catalogue)` safe, since map passes the index.
-const catalogue = (path, options) => ({
-  label: options?.label ?? catalogueLabel(path),
-  href: encodeURI(CATALOGUE_BASE + path),
-});
+const brochure = (path, label) => ({ label, href: encodeURI(CATALOGUE_BASE + path) });
 
 // ---------------------------------------------------------------------------
 // Home page hero — a still background image with a headline whose last words
 // type themselves out in turn. Change the image or the words here.
 // ---------------------------------------------------------------------------
 export const hero = {
-  image: "/products/home-interior.jpg",
+  image: "/products/covers/home-hero.webp",
   lead: "Cape Decor for",
   words: ["Homes", "Apartments", "Offices", "Villas", "Plazas"],
   intro: "Our experience ensures that your projects will be done right and with the utmost professionalism.",
@@ -72,9 +51,11 @@ export const hero = {
 // ---------------------------------------------------------------------------
 // Categories
 // ---------------------------------------------------------------------------
-const doorsWindowsCatalogue = catalogue("catalogues/doors-windows/uPVC_Aluminium_Doors_Windows_Catalogue.pdf", {
-  label: "uPVC & Aluminium Doors & Windows",
-});
+// Brochures (PDFs in /public/catalogues/)
+export const brochures = {
+  doorsWindows: brochure("catalogues/doors-windows/uPVC_Aluminium_Doors_Windows_Catalogue.pdf", "uPVC & Aluminium System Doors & Windows"),
+  blindsWallpapers: brochure("catalogues/window-blinds.pdf", "Window Blinds & Printed Wallpapers"),
+};
 
 export const categories = [
   {
@@ -84,9 +65,9 @@ export const categories = [
     tagline: "Slim sightlines, big views",
     intro:
       "Premium aluminium systems with slim profiles, large spans and single or multipoint locking — finished in powder coat, wood grain or anodizing.",
-    cover: img("aluminium-sliding-door.jpg"),
+    cover: img("covers/cat-aluminium.webp"),
     hero: img("home-glass-house.jpg"),
-    catalogues: [doorsWindowsCatalogue],
+    catalogues: [brochures.doorsWindows],
   },
   {
     id: "upvc",
@@ -95,9 +76,9 @@ export const categories = [
     tagline: "Quiet, warm & weather-tight",
     intro:
       "Energy-efficient uPVC profiles with G.I. reinforcement, double-glazing options and up to 25 dB sound insulation — backed by a 20-year warranty.",
-    cover: img("upvc-tilt-turn-window.jpg"),
+    cover: img("covers/cat-upvc.webp"),
     hero: img("home-interior.jpg"),
-    catalogues: [doorsWindowsCatalogue],
+    catalogues: [brochures.doorsWindows],
   },
   {
     id: "blinds",
@@ -106,9 +87,9 @@ export const categories = [
     tagline: "Light, privacy & style",
     intro:
       "Sixteen made-to-measure systems — from roller, Roman and combi blinds to cellular shades, mosquito mesh and industrial strip curtains.",
-    cover: img("Roman4.jpg"),
+    cover: img("covers/cat-blinds.webp"),
     hero: img("Roller6.jpg"),
-    catalogues: [],
+    catalogues: [brochures.blindsWallpapers],
   },
   {
     id: "wallpapers",
@@ -116,9 +97,9 @@ export const categories = [
     short: "Printed Wallpapers",
     tagline: "Walls with a story",
     intro: "Digitally printed wallpapers made to your wall's exact size — from subtle textures to one-of-a-kind murals.",
-    cover: img("wallpaper-7.jpg"),
+    cover: img("covers/cat-wallpapers.webp"),
     hero: img("wallpaper-4.jpg"),
-    catalogues: [],
+    catalogues: [brochures.blindsWallpapers],
   },
 ];
 
@@ -494,7 +475,7 @@ const blinds = [
     name: "Vertical Blinds",
     short: "Functional, stylish slats with optimum light control for homes and offices.",
     cover: img("vertical1.jpg"),
-    images: ["vertical3.jpg", "vertical2.jpg", "vertical1.jpg", "vertical4.jpg", "vertical5.jpg", "vertical6.jpg"].map(img),
+    images: ["gallery/vertical-blinds-1.webp", "gallery/vertical-blinds-2.webp", "gallery/vertical-blinds-3.webp", "gallery/vertical-blinds-4.webp", "gallery/vertical-blinds-5.webp", "gallery/vertical-blinds-6.webp"].map(img),
     description: [
       "Our Vertical Blinds are functional and stylish, ideal for home or office, offering optimum light control for any space. Take your pick from our choice of fabric colours and patterns — an extremely adaptable product, suitable for any space.",
       "Vertical Blinds are recommended for windows, conservatories and patio doors. They are popular in living rooms, dining rooms and bedrooms, and a firm favourite in offices, hospitals and schools.",
@@ -504,18 +485,13 @@ const blinds = [
       text: "Create a unique combination by mixing two or three different fabric slats. Stick to the same fabric texture for a professional edge — or replace every other slat to add a pop of colour to your existing blind.",
     },
     options: ["Wide fabric range", "Mix & match slats", "Ideal for large windows", "Home & commercial"],
-    catalogues: [
-      "catalogues/VERTICAL_E-CATALOG(Cocktail_Collection).pdf",
-      "catalogues/VERTICAL_E-CATALOG(ELEGANCE-Collection).pdf",
-      "catalogues/Customized_Vertical_Blinds.pdf",
-    ].map(catalogue),
   },
   {
     slug: "dream-curtains",
     name: "Dream Curtains",
     art: "blind",
     short: "Soft sheer vanes that combine the drape of a curtain with blind control.",
-    images: [],
+    images: ["gallery/dream-curtains-1.webp", "gallery/dream-curtains-2.webp", "gallery/dream-curtains-3.webp", "gallery/dream-curtains-4.webp", "gallery/dream-curtains-5.webp", "gallery/dream-curtains-6.webp", "gallery/dream-curtains-7.webp"].map(img),
     description: [
       "Dream Curtains bring together the softness of a sheer curtain and the control of a vertical blind. Fabric vanes hang from a sleek track and can be rotated to let light in or turned for privacy.",
       "They draw aside smoothly like curtains, making them a graceful choice for living rooms, bedrooms and large glass doors.",
@@ -527,106 +503,47 @@ const blinds = [
     name: "Roller Blinds",
     short: "A single sweep of fabric — the quickest way to transform a room.",
     cover: img("Roller3.jpg"),
-    images: ["Roller2.jpg", "Roller1.jpg", "Roller3.jpg", "Roller4.jpg", "Roller5.jpg", "Roller6.jpg"].map(img),
+    images: ["gallery/roller-blinds-1.webp", "gallery/roller-blinds-2.webp", "gallery/roller-blinds-3.webp", "gallery/roller-blinds-4.webp", "gallery/roller-blinds-5.webp", "gallery/roller-blinds-6.webp"].map(img),
     description: [
       "A Roller Blind is a single piece of fabric that wraps around a casing and fits into the top of your window frame, within or outside the recess. It is operated by a chain mechanism, with motorised controls available to open and close your blinds effortlessly.",
       "Trendy and chic, Roller Blinds breathe fresh life into a room with new colours and textures. Choose coordinating shades that already exist in the room, or contrasting ones that make it bright and beautiful — use them alone or with curtains, on any window.",
       "One of the most versatile blind types, they come in blackout, moisture-resistant and flame-retardant finishes, and in hundreds of colours, designs and fabrics.",
     ],
     options: ["Classic Style", "Decorated Fascia Style", "Wireless motorised", "Blackout", "Moisture-resistant", "Flame-retardant"],
-    catalogues: [
-      "catalogues/DREAM'Z_COMMERCIAL_COLLECTION.pdf",
-      "catalogues/Chimera_Collection.pdf",
-      "catalogues/Classic_Solids_Collection.pdf",
-      "catalogues/Sunshadow_&_Resort_Collection.pdf",
-      "catalogues/Solitaire_Collection_PART_1.pdf",
-      "catalogues/Solitaire_Collection_PART_2.pdf",
-      "catalogues/Arctica_Collection_Roller_Blind.pdf",
-      "catalogues/casanova_collection_Roller_blind.pdf",
-      "catalogues/Versatile_Collection_Roller_Blinds.pdf",
-      "catalogues/Signature_Collection_Roller_Blinds.pdf",
-      "catalogues/Roseate_Collection_Roller_Blinds.pdf",
-      "catalogues/Moroccan_Collection_Roller_Blinds.pdf",
-      "catalogues/Art_Deco_Roller_Blinds.pdf",
-      "catalogues/Customized_Roller_Blinds.pdf",
-    ].map(catalogue),
   },
   {
     slug: "roman-blinds",
     name: "Roman Blinds",
     short: "Soft, evenly stacking folds that give any window a classy makeover.",
-    images: ["Roman2.jpg", "Roman3.jpg", "Roman4.jpg", "Roman5.jpg", "Roman6.jpg", "Roman7.jpg"].map(img),
+    images: ["gallery/roman-blinds-1.webp", "gallery/roman-blinds-2.webp", "gallery/roman-blinds-3.webp", "gallery/roman-blinds-4.webp", "gallery/roman-blinds-5.webp", "gallery/roman-blinds-6.webp", "gallery/roman-blinds-7.webp"].map(img),
     description: [
       "Give your home a classy makeover with Roman Blinds. Trendy and technologically innovative, they come in a wide range of colours, prints and fabrics — treat each window of your home differently, and automate them to open and close at the press of a button.",
       "Unlike standard blinds, Roman Blinds stack up evenly when opened and stay visibly smooth when closed — never bumpy or ribbed. Cords run through evenly spaced stiffener rods on the back of the fabric, so the lowered portion remains smooth while the top stacks neatly.",
       "A top-down/bottom-up mechanism lets only the top of the fabric come down, giving privacy while still letting in natural light.",
     ],
     options: ["Classic Style", "Fascia Style", "Chain/Cord operation", "Wireless motorised"],
-    catalogues: [
-      "catalogues/roman_blind/DREAM'Z_COMMERCIAL_COLLECTION.pdf",
-      "catalogues/Classic_Solids_Collection.pdf",
-      "catalogues/roman_blind/Sunshadow_&,_Resort_Collection.pdf",
-      "catalogues/Solitaire_Collection_PART_1.pdf",
-      "catalogues/Solitaire_Collection_PART_2.pdf",
-      "catalogues/roman_blind/Arctica_Collection_Roman_Blinds.pdf",
-      "catalogues/roman_blind/Casanova_Collection_Roman_Blinds.pdf",
-      "catalogues/roman_blind/Versatile_Collection_Roman_Blinds.pdf",
-      "catalogues/roman_blind/Signature_Collection_Roman_Blinds.pdf",
-      "catalogues/roman_blind/Roseate_Collection_Roman_Blinds.pdf",
-      "catalogues/roman_blind/Moroccan_Collection_Roman_Blinds.pdf",
-      "catalogues/roman_blind/Art_Deco_Roman_Blinds.pdf",
-      "catalogues/roman_blind/Customized_Roman_Blinds.pdf",
-    ].map(catalogue),
   },
   {
     slug: "panel-blinds",
     name: "Panel Blinds",
     short: "Wide gliding panels for large windows, patio doors and room dividers.",
-    images: ["panel5.jpg", "panel1.jpg", "panel2.jpg", "panel3.jpg", "panel4.jpg", "panel7-min.jpg"].map(img),
+    images: ["gallery/panel-blinds-1.webp", "gallery/panel-blinds-2.webp", "gallery/panel-blinds-3.webp", "gallery/panel-blinds-4.webp", "gallery/panel-blinds-5.webp", "gallery/panel-blinds-6.webp"].map(img),
     description: [
       "Panel Blinds are a modern variation of vertical blinds that use wide fabric panels sliding across a multichannel track, each with a weighted bottom bar for a smooth appearance. When fully open they stack behind one another, letting in maximum light.",
       "Ideal for larger windows and patio doors, they give complete control over privacy and light — and double as partitions or room dividers, adding a contemporary oriental atmosphere to any home. Also known as Japanese blinds, sliding panel blinds or panel glide systems.",
     ],
     options: ["3-Way / 4-Way / 5-Way", "Single Side Opening / Centre Opening", " Ideal for big windows or partitions"],
-    catalogues: [
-      "catalogues/DREAM'Z_COMMERCIAL_COLLECTION.pdf",
-      "catalogues/Chimera_Collection.pdf",
-      "catalogues/Classic_Solids_Collection.pdf",
-      "catalogues/Sunshadow_&_Resort_Collection.pdf",
-      "catalogues/Solitaire_Collection_PART_1.pdf",
-      "catalogues/Solitaire_Collection_PART_2.pdf",
-      "catalogues/panel_blind/Arctica_Collection_Panel_Blind.pdf",
-      "catalogues/panel_blind/Casanova_Collection_Panel _Blinds.pdf",
-      "catalogues/panel_blind/Versatile_Collection_Panel_Blinds.pdf",
-      "catalogues/panel_blind/Signature_Collection_Panel_Blinds.pdf",
-      "catalogues/panel_blind/Roseate_Collection_Panel_Blinds.pdf",
-      "catalogues/panel_blind/Art_Deco_Panel_Blinds.pdf",
-      "catalogues/panel_blind/Moroccan_Collection_Roman_Blinds.pdf",
-      "catalogues/panel_blind/Customized_Panel_Blinds.pdf",
-    ].map(catalogue),
   },
   {
     slug: "combi-blinds",
     name: "Combi Blinds",
     short: "Sheer and solid bands that shift from sunlit to private in seconds.",
-    images: ["combi2.jpg", "combi1.jpg", "combi3.jpg", "combi4.jpg", "combi6.jpg", "combi7.jpg"].map(img),
+    images: ["gallery/combi-blinds-1.webp", "combi1.jpg", "combi3.jpg", "combi4.jpg", "combi6.jpg", "combi7.jpg"].map(img),
     description: [
       "Combi Blinds combine sheer sunscreen and solid weave fabric. When the solid strips overlap, sunlight is blocked; when the sheer strips overlap, light is let in — transitioning from a sunlit room to a darker, private space in seconds.",
       "A very modern alternative to horizontal blinds, they operate like roller blinds via a matching side chain, and can be cracked open slightly to let in just a little light. Also known as layered, dual, zebra or banded blinds — a perfect amalgamation of beauty and function.",
     ],
     options: ["Fascia Style", "Light Filtering / Blackout", "Chain/Cord operation", "Wireless Motorised"],
-    catalogues: [
-      "catalogues/combi_blind/DREAM'Z_COMMERCIAL_COLLECTION.pdf",
-      "catalogues/combi_blind/D'signer_Collection.pdf",
-      "catalogues/combi_blind/Arctica_Collection_Combi_Blinds.pdf",
-      "catalogues/combi_blind/Casanova_Collection_Combi_Blinds.pdf",
-      "catalogues/combi_blind/Versatile_Collection_Combi_Blinds.pdf",
-      "catalogues/combi_blind/Signature_Collection_Combi_Blinds.pdf",
-      "catalogues/combi_blind/Roseate_Collection_Combi_Blinds.pdf",
-      "catalogues/combi_blind/Moroccan_Collection_Combi_Blinds.pdf",
-      "catalogues/combi_blind/Art_Deco_Combi_Blinds.pdf",
-      "catalogues/combi_blind/Customized_Combi_Blinds.pdf",
-    ].map(catalogue),
   },
   {
     slug: "trinity-blinds",
@@ -644,7 +561,7 @@ const blinds = [
     name: "Open Roman Blinds",
     art: "blind",
     short: "Relaxed, softly draping Roman folds for an easy, elegant look.",
-    images: [],
+    images: ["gallery/open-roman-blinds-1.webp", "gallery/open-roman-blinds-2.webp", "gallery/open-roman-blinds-3.webp", "gallery/open-roman-blinds-4.webp", "gallery/open-roman-blinds-5.webp", "gallery/open-roman-blinds-6.webp"].map(img),
     description: [
       "Open Roman Blinds are a softer take on the classic Roman blind: instead of crisp, rod-stiffened pleats, the fabric falls in loose, relaxed folds when raised.",
       "They suit sheer and lightweight fabrics beautifully and bring a gentle, lived-in elegance to bedrooms and living rooms.",
@@ -667,7 +584,7 @@ const blinds = [
     name: "Aluminium Venetian Blinds",
     art: "blind",
     short: "Slim, durable metal slats — ideal for kitchens, bathrooms and offices.",
-    images: [],
+    images: ["gallery/aluminium-venetian-blinds-1.webp", "gallery/aluminium-venetian-blinds-2.webp", "gallery/aluminium-venetian-blinds-3.webp", "gallery/aluminium-venetian-blinds-4.webp", "gallery/aluminium-venetian-blinds-5.webp", "gallery/aluminium-venetian-blinds-6.webp"].map(img),
     description: [
       "Aluminium Venetian Blinds use thin horizontal metal slats that tilt to control light and privacy precisely, or raise fully to clear the window.",
       "Moisture-resistant and easy to wipe clean, they are a practical, long-lasting choice for kitchens, bathrooms and offices, in a wide range of colours.",
@@ -678,7 +595,7 @@ const blinds = [
     slug: "cellular-blinds",
     name: "Cellular Blinds",
     short: "Honeycomb cells that insulate your windows and cut energy costs.",
-    images: ["cellular1.jpg", "cellular2.jpg", "cellular3.jpg", "cellular4.jpg", "cellular5.jpg", "cellular6.jpg"].map(img),
+    images: ["gallery/cellular-blinds-1.webp", "gallery/cellular-blinds-2.webp", "gallery/cellular-blinds-3.webp", "gallery/cellular-blinds-4.webp", "gallery/cellular-blinds-5.webp", "gallery/cellular-blinds-6.webp", "gallery/cellular-blinds-7.webp"].map(img),
     description: [
       "Cellular — or Honeycomb — Blinds block or filter light and insulate windows. Their cells trap air, creating a barrier between the glass and the room that reduces heat loss in winter and unwanted heat in summer, helping lower energy costs.",
       "They offer room darkening or blackout for sleeping, child-safe operation, and a top-down/bottom-up option that lowers the top of the shade or raises the bottom.",
@@ -689,7 +606,7 @@ const blinds = [
     slug: "honeycomb-skylight-blinds",
     name: "Honeycomb Skylight Blinds",
     short: "Insulating honeycomb shades that tame harsh skylight sun and glare.",
-    images: ["Skylight5.jpg", "Skylight1.jpg", "Skylight2.jpg", "Skylight3.jpg", "Skylight4.jpg", "Skylight6.jpeg"].map(img),
+    images: ["gallery/honeycomb-skylight-blinds-1.webp", "gallery/honeycomb-skylight-blinds-2.webp", "gallery/honeycomb-skylight-blinds-3.webp", "gallery/honeycomb-skylight-blinds-4.webp", "gallery/honeycomb-skylight-blinds-5.webp", "gallery/honeycomb-skylight-blinds-6.webp", "gallery/honeycomb-skylight-blinds-7.webp"].map(img),
     description: [
       "Skylights make rooms brighter and airier, but they also let in harsh summer rays, winter cold and glare. Honeycomb Skylight Blinds sit neatly within the skylight frame and control all three.",
       "Their honeycomb cells trap air to insulate against heat and cold, reduce glare while still letting light in, and protect from UV without sacrificing the view. Motorised versions can be operated by remote or smartphone.",
@@ -701,7 +618,7 @@ const blinds = [
     name: "Vertical Cellular Shutters",
     art: "blind",
     short: "Honeycomb insulation that glides sideways across wide windows and doors.",
-    images: [],
+    images: ["gallery/vertical-cellular-shutters-1.webp", "gallery/vertical-cellular-shutters-2.webp", "gallery/vertical-cellular-shutters-3.webp", "gallery/vertical-cellular-shutters-4.webp", "gallery/vertical-cellular-shutters-5.webp", "gallery/vertical-cellular-shutters-6.webp", "gallery/vertical-cellular-shutters-7.webp"].map(img),
     description: [
       "Vertical Cellular Shutters bring the insulating honeycomb structure of cellular blinds to a sideways-gliding format, making them ideal for tall windows, wide openings and sliding doors.",
       "They draw across smoothly, stack compactly, and help keep rooms cooler in summer and warmer in winter.",
@@ -713,7 +630,7 @@ const blinds = [
     name: "Mosquito Mesh",
     art: "mesh",
     short: "Sliding and pleated insect screens that keep bugs out and air flowing.",
-    images: [],
+    images: ["gallery/mosquito-mesh-1.webp", "gallery/mosquito-mesh-2.webp", "gallery/mosquito-mesh-3.webp", "gallery/mosquito-mesh-4.webp", "gallery/mosquito-mesh-5.webp", "gallery/mosquito-mesh-6.webp"].map(img),
     description: [
       "Our Mosquito Mesh keeps insects out while letting fresh air and light in. Sliding and pleated versions glide open when you need them and tuck away when you don't.",
       "Made to measure for windows and doors of every size — a simple, healthy upgrade for any home.",
@@ -725,7 +642,7 @@ const blinds = [
     name: "Industrial Strip Curtains",
     art: "strip",
     short: "Overlapping PVC strips that hold temperature and keep out dust and insects.",
-    images: [],
+    images: ["gallery/industrial-strip-curtains-1.webp", "gallery/industrial-strip-curtains-2.webp", "gallery/industrial-strip-curtains-3.webp", "gallery/industrial-strip-curtains-4.webp", "gallery/industrial-strip-curtains-5.webp", "gallery/industrial-strip-curtains-6.webp", "gallery/industrial-strip-curtains-7.webp"].map(img),
     description: [
       "Industrial Strip Curtains are overlapping flexible PVC strips hung across doorways. People, trolleys and forklifts pass through easily, while the strips help hold temperature and keep dust, fumes and insects out.",
       "They are widely used in cold rooms, warehouses, factories, kitchens and loading bays.",
@@ -737,7 +654,7 @@ const blinds = [
     name: "Magnetic Strip Curtains",
     art: "strip",
     short: "PVC strips with magnets that close back together behind you.",
-    images: [],
+    images: ["gallery/magnetic-strip-curtains-1.webp", "gallery/magnetic-strip-curtains-2.webp", "gallery/magnetic-strip-curtains-3.webp", "gallery/magnetic-strip-curtains-4.webp", "gallery/magnetic-strip-curtains-5.webp", "gallery/magnetic-strip-curtains-6.webp", "gallery/magnetic-strip-curtains-7.webp"].map(img),
     description: [
       "Magnetic Strip Curtains work like standard strip curtains, but magnets along the strip edges pull them back together after each pass — for a neater, tighter seal.",
       "A hands-free solution for kitchens, shops, clinics and air-conditioned spaces that need frequent access.",
@@ -751,7 +668,7 @@ const wallpapers = [
     slug: "customised-printed-wallpapers",
     name: "Printed Wallpapers",
     short: "Digitally printed walls — from subtle textures to one-of-a-kind murals.",
-    images: ["wallpaper-7.jpg", "wallpaper-4.jpg", "wallpaper-2.jpg", "wallpaper-3.jpg", "wallpaper-5.jpg", "wallpaper-1.jpg"].map(img),
+    images: ["gallery/printed-wallpapers-1.webp", "gallery/printed-wallpapers-2.webp", "gallery/printed-wallpapers-3.webp", "gallery/printed-wallpapers-4.webp", "gallery/printed-wallpapers-5.webp", "gallery/printed-wallpapers-6.webp"].map(img),
     description: [
       "Wallpapers decorate the interior walls of homes and public buildings — plain, textured, with repeating patterns, or as a single large design carried across a set of sheets.",
       "Using digital printing with UV-cured inks, we produce customised wallpapers in very small runs — even a single wall. Your photographs or digital art are printed onto wallpaper material, giving you the exact look and feel you want for living rooms, bedrooms, lobbies, restaurants and offices.",
@@ -760,10 +677,39 @@ const wallpapers = [
   },
 ].map((p) => ({ ...p, category: "wallpapers" }));
 
+// Products with a dedicated cover photo in /public/products/covers/<slug>.webp.
+// The cover shows on product cards, the header dropdown and the product page;
+// the gallery (`images`) is unchanged.
+const newCovers = new Set([
+  "aluminium-casement-doors",
+  "aluminium-french-windows",
+  "aluminium-sliding-doors",
+  "aluminium-tilt-turn-windows",
+  "aluminium-top-hung-windows",
+  "aluminium-bi-fold-doors",
+  "upvc-bi-fold-doors",
+  "upvc-top-hung-windows",
+  "vertical-blinds",
+  "roller-blinds",
+  "panel-blinds",
+  "trinity-blinds",
+  "wooden-venetian-blinds",
+  "cellular-blinds",
+  "vertical-cellular-shutters",
+  "industrial-strip-curtains",
+  "dream-curtains",
+  "roman-blinds",
+  "combi-blinds",
+  "open-roman-blinds",
+  "aluminium-venetian-blinds",
+  "honeycomb-skylight-blinds",
+  "mosquito-mesh",
+  "magnetic-strip-curtains",
+]);
+
 export const products = [...aluminium, ...upvc, ...blinds, ...wallpapers].map((p) => ({
-  catalogues: [],
   ...p,
-  cover: p.cover ?? p.images[0] ?? null,
+  cover: newCovers.has(p.slug) ? img(`covers/${p.slug}.webp`) : (p.cover ?? p.images[0] ?? null),
 }));
 
 export const getProduct = (slug) => products.find((p) => p.slug === slug);
@@ -816,7 +762,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/products", label: "Products" },
-  { href: "/downloads", label: "Catalogues" },
+  { href: "/downloads", label: "Brochures" },
   { href: "/sales-partner", label: "Become a Partner" },
   { href: "/contact", label: "Contact" },
 ];

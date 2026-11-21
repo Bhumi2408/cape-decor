@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 export const metadata = {
   title: "Products",
   description:
-    "Explore Cape Decor aluminium and uPVC doors & windows, window blinds, mosquito mesh, strip curtains and printed wallpapers.",
+    "Explore Cape Decor aluminium system and uPVC doors & windows, window blinds, mosquito mesh, strip curtains and printed wallpapers.",
 };
 
 export default function ProductsPage() {
@@ -46,7 +46,7 @@ export default function ProductsPage() {
                 <div className="flex shrink-0 items-center gap-5">
                   {c.catalogues.length > 0 && (
                     <a href={c.catalogues[0].href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-brand">
-                      Catalogue <ArrowUpRight width={15} height={15} />
+                      Brochure <ArrowUpRight width={15} height={15} />
                     </a>
                   )}
                   <span className="font-display text-7xl font-light text-sand italic md:text-8xl">{String(items.length).padStart(2, "0")}</span>
@@ -77,9 +77,9 @@ export default function ProductsPage() {
           </div>
         </Reveal>
         <p className="mt-8 text-center text-ink-soft">
-          Looking for catalogues?{" "}
+          Looking for brochures?{" "}
           <Link href="/downloads" className="font-medium text-brand underline underline-offset-4">
-            Browse all e-catalogues
+            View all brochures
           </Link>
         </p>
       </section>

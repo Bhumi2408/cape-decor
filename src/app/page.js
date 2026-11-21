@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, company, hero, partners, products, productsIn, stats } from "@/data/site";
+import { brochures, categories, company, hero, partners, products, productsIn, stats } from "@/data/site";
 import { SectionHeading } from "@/components/ui";
 import { Counter, Reveal } from "@/components/motion";
 import Typewriter from "@/components/Typewriter";
@@ -29,7 +29,7 @@ const materials = [
     id: "upvc",
     title: "uPVC",
     lead: "Quiet, insulated & low-maintenance",
-    img: "/products/upvc-sliding-door.jpg",
+    img: "/products/covers/cat-upvc.webp",
     facts: [
       "20-year warranty",
       "Up to 25 dB sound insulation (double glazed)",
@@ -42,7 +42,7 @@ const materials = [
     id: "aluminium",
     title: "Aluminium",
     lead: "Slim, strong & made for big glass",
-    img: "/products/aluminium-sliding-window.jpg",
+    img: "/products/covers/cat-aluminium.webp",
     facts: [
       "40 mm & 50 mm casement · 29 mm & 40 mm sliding series",
       "Fixed glazing up to 3000 × 3000 mm",
@@ -66,45 +66,45 @@ const steps = [
     title: "Consult",
     text: "Tell us about your space and how you live in it. We help you choose the right doors, windows, window blinds or printed wallpapers.",
     points: ["Free consultation", "Samples & swatches", "Studio or site visit"],
-    img: "/products/home-interior.jpg",
+    img: "/products/home/step-consult.webp",
   },
   {
     icon: "ruler",
     title: "Measure",
     text: "Our team takes precise measurements on site, so every product is made for a perfect fit.",
     points: ["On-site measurement", "Technical advice"],
-    img: "/products/vertical2.jpg",
+    img: "/products/home/step-measure.webp",
   },
   {
     icon: "scissors",
     title: "Craft",
     text: "Everything is fabricated in-house with ultra-modern machinery and checked before it leaves.",
     points: ["In-house fabrication", "Individually tested"],
-    img: "/products/aluminium-french-door.jpg",
+    img: "/products/home/step-craft.webp",
   },
   {
     icon: "wrench",
     title: "Install",
     text: "Professional installation, a walkthrough of how everything works, and technical support long after.",
     points: ["Professional fitting", "After-sales support"],
-    img: "/products/Trinity4.jpg",
+    img: "/products/home/step-install.webp",
   },
 ];
 
 const inspiration = [
   { src: "/products/home-glass-house.jpg", label: "Aluminium System Doors & Windows", href: "/products#aluminium", aspect: "aspect-[3/4]" },
-  { src: "/products/Roller1.jpg", label: "Roller Blinds", href: "/products/roller-blinds", aspect: "aspect-[4/3]" },
-  { src: "/products/wallpaper-4.jpg", label: "Printed Wallpapers", href: "/products/customised-printed-wallpapers", aspect: "aspect-square" },
-  { src: "/products/upvc-french-window.jpg", label: "uPVC French Windows", href: "/products/upvc-french-windows", aspect: "aspect-[3/4]" },
-  { src: "/products/combi4.jpg", label: "Combi Blinds", href: "/products/combi-blinds", aspect: "aspect-[4/3]" },
-  { src: "/products/aluminium-casement-window.jpg", label: "Aluminium Casement Windows", href: "/products/aluminium-casement-windows", aspect: "aspect-square" },
-  { src: "/products/wooden3.jpg", label: "Wooden Venetian Blinds", href: "/products/wooden-venetian-blinds", aspect: "aspect-[3/4]" },
+  { src: "/products/home/spaces-roller.webp", label: "Roller Blinds", href: "/products/roller-blinds", aspect: "aspect-[4/3]" },
+  { src: "/products/home/spaces-wallpaper.webp", label: "Printed Wallpapers", href: "/products/customised-printed-wallpapers", aspect: "aspect-square" },
+  { src: "/products/home/spaces-upvc-french.webp", label: "uPVC French Windows", href: "/products/upvc-french-windows", aspect: "aspect-[3/4]" },
+  { src: "/products/home/spaces-combi.webp", label: "Combi Blinds", href: "/products/combi-blinds", aspect: "aspect-[4/3]" },
+  { src: "/products/home/spaces-alu-casement.webp", label: "Aluminium Casement Windows", href: "/products/aluminium-casement-windows", aspect: "aspect-square" },
+  { src: "/products/home/spaces-wooden.webp", label: "Wooden Venetian Blinds", href: "/products/wooden-venetian-blinds", aspect: "aspect-[3/4]" },
   { src: "/products/home-villa.jpg", label: "Doors & Windows", href: "/products#upvc", aspect: "aspect-square" },
 ];
 
 export default function HomePage() {
   const panels = categories.map((c) => ({ ...c, products: productsIn(c.id), count: productsIn(c.id).length }));
-  const blindPicks = productsIn("blinds").filter((p) => p.cover);
+  const blindPicks = productsIn("blinds").filter((p) => p.cover).slice(0, 9);
 
   return (
     <>
@@ -178,12 +178,12 @@ export default function HomePage() {
           <div className="relative pr-8 pb-10 sm:pr-16 sm:pb-16">
             <Reveal variant="blind">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
-                <Image src="/products/aluminium-french-door.jpg" alt="Aluminium French doors opening into a bedroom" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
+                <Image src="/products/home/philosophy-1.webp" alt="A room dressed by CAPE" fill sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
               </div>
             </Reveal>
             <Reveal delay={300} className="absolute right-0 bottom-0 w-[48%]">
               <div className="relative aspect-square overflow-hidden rounded-[1.5rem] border-[6px] border-paper shadow-[0_30px_60px_-30px_rgb(42_35_38/0.5)]">
-                <Image src="/products/combi1.jpg" alt="Combi blinds" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
+                <Image src="/products/home/philosophy-2.webp" alt="CAPE window blinds" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover" />
               </div>
             </Reveal>
             <Reveal delay={450} className="absolute top-8 -left-3 sm:-left-6">
@@ -233,8 +233,8 @@ export default function HomePage() {
               intro="After 15 years of dressing windows, CAPE now makes the windows too — in uPVC and aluminium system profiles. Here's how the two compare."
             />
             <Reveal delay={200}>
-              <a href="/catalogues/doors-windows/uPVC_Aluminium_Doors_Windows_Catalogue.pdf" target="_blank" rel="noreferrer" className="btn btn-primary">
-                Download catalogue <ArrowUpRight width={18} height={18} />
+              <a href={brochures.doorsWindows.href} target="_blank" rel="noreferrer" className="btn btn-primary">
+                Download brochure <ArrowUpRight width={18} height={18} />
               </a>
             </Reveal>
           </div>

@@ -37,7 +37,7 @@ export default async function ProductPage({ params }) {
   ]
     .filter((p, i, arr) => arr.findIndex((q) => q.slug === p.slug) === i)
     .slice(0, 3);
-  const catalogueAnchor = product.catalogues.length ? product.slug : category.catalogues.length ? category.id : null;
+  const brochure = category.catalogues[0];
   const enquire = whatsappHref(`Hello Cape Decor, I'm interested in ${product.name}. Please share details and pricing.`);
   const [lead, ...rest] = product.description;
 
@@ -54,10 +54,10 @@ export default async function ProductPage({ params }) {
           <a href={enquire} target="_blank" rel="noreferrer" className="btn btn-primary">
             <WhatsApp width={18} height={18} /> Enquire now
           </a>
-          {catalogueAnchor && (
-            <Link href={`/downloads#${catalogueAnchor}`} className="btn btn-ghost-light">
-              Browse catalogues <ArrowUpRight width={16} height={16} />
-            </Link>
+          {brochure && (
+            <a href={brochure.href} target="_blank" rel="noreferrer" className="btn btn-ghost-light">
+              Download brochure <ArrowUpRight width={16} height={16} />
+            </a>
           )}
         </div>
       </PageHero>
