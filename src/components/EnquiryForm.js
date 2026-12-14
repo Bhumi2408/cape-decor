@@ -1,31 +1,57 @@
 "use client";
 
 import { useState } from "react";
-import { categories, productsIn, whatsappHref } from "@/data/site";
-import { Check, WhatsApp } from "./Icons";
+import { useRouter } from "next/navigation";
+import { categories, company, productsIn } from "@/data/site";
+import { ArrowRight } from "./Icons";
+
+const WEB3FORMS_KEY = "71195923-24fd-4b10-a826-3d2984ed6d39";
 
 const businessTypes = ["Furnishing Dealer", "Blinds Retailer", "Doors & Windows Dealer", "Freelancer", "Interior Designer", "Architect", "Wholesaler / Distributor"];
 const showroomLocations = ["On main road", "Main market", "Inside the street", "Others"];
 
-// The site has no backend, so enquiries are handed off to WhatsApp with the
-// form contents pre-filled as the message.
+// The site is static, so enquiries are posted to Web3Forms (emailed to the
+// address on the Web3Forms account), then the visitor lands on /thank-you.
 export default function EnquiryForm({ variant = "contact", defaultProduct = "" }) {
-  const [sent, setSent] = useState(false);
+  const router = useRouter();
+  const [status, setStatus] = useState("idle"); // idle | sending | error
   const partner = variant === "partner";
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const lines = [
-      partner ? "*New Sales Partner enquiry*" : "*New enquiry from website*",
-      ...[...data.entries()].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${v}`),
-    ];
-    window.open(whatsappHref(lines.join("\n")), "_blank", "noopener");
-    setSent(true);
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    if (data.botcheck) return; // honeypot filled → bot, ignore
+    delete data.botcheck;
+    setStatus("sending");
+
+    const payload = {
+      access_key: WEB3FORMS_KEY,
+      subject: `${partner ? "New Sales Partner enquiry" : "New website enquiry"} — ${data.Name}`,
+      from_name: `${company.name} Website`,
+      Form: partner ? "Sales Partner" : "Contact / Enquiry",
+      ...data,
+    };
+    if (data.Email) payload.replyto = data.Email;
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      router.push("/thank-you/");
+    } catch {
+      setStatus("error");
+    }
   };
+
+  const sending = status === "sending";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
       <Field label="Full name" name="Name" required autoComplete="name" />
       <Field label="Phone" name="Phone" type="tel" required autoComplete="tel" />
       {partner && <Field label="Email" name="Email" type="email" autoComplete="email" />}
@@ -64,15 +90,16 @@ export default function EnquiryForm({ variant = "contact", defaultProduct = "" }
       </label>
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
-        <button type="submit" className="btn btn-primary">
-          <WhatsApp width={18} height={18} /> {partner ? "Submit application" : "Send enquiry"}
+        <button type="submit" className="btn btn-primary disabled:cursor-wait disabled:opacity-60" disabled={sending}>
+          {sending ? "Sending…" : partner ? "Submit application" : "Send enquiry"}
+          {!sending && <ArrowRight width={18} height={18} />}
         </button>
-        {sent ? (
-          <p className="flex items-center gap-2 text-sm text-ink-soft" role="status">
-            <Check width={16} height={16} className="text-brand" /> WhatsApp opened — just hit send.
+        {status === "error" ? (
+          <p className="text-sm text-brand" role="alert">
+            Something went wrong. Please try again or call {company.phones[0]}.
           </p>
         ) : (
-          <p className="text-sm text-ink-soft">Your details open in WhatsApp, ready to send.</p>
+          <p className="text-sm text-ink-soft">We usually reply within a few hours.</p>
         )}
       </div>
     </form>

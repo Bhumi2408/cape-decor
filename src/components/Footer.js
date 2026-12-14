@@ -89,6 +89,12 @@ export default function Footer() {
             </span>
           </li>
           <li className="flex gap-3">
+            <WhatsApp width={18} height={18} className="mt-0.5 shrink-0 text-brand-light" />
+            <a href={whatsappHref()} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">
+              {company.whatsappDisplay}
+            </a>
+          </li>
+          <li className="flex gap-3">
             <Mail width={18} height={18} className="mt-0.5 shrink-0 text-brand-light" />
             <span className="flex flex-col">
               {company.emails.map((e) => (

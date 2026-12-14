@@ -13,7 +13,7 @@ export default function ContactPage() {
   const cards = [
     { Icon: Phone, title: "Call us", lines: company.phones.map((p) => ({ label: p, href: telHref(p) })) },
     { Icon: Mail, title: "Email", lines: company.emails.map((e) => ({ label: e, href: `mailto:${e}` })) },
-    { Icon: WhatsApp, title: "WhatsApp", lines: [{ label: "Chat with our team", href: whatsappHref(), external: true }] },
+    { Icon: WhatsApp, title: "WhatsApp", lines: [{ label: company.whatsappDisplay, href: whatsappHref(), external: true }] },
   ];
 
   return (

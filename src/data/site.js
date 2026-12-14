@@ -13,9 +13,10 @@ export const company = {
     line3: "New Delhi – 110041, India",
     landmark: "Near Metro Pillar No. 531",
   },
-  phones: ["+91 99109 56666", "+91 88269 12666"],
+  phones: ["+91 99109 56666"],
   emails: ["info@capedecor.com"],
-  whatsapp: "918826912666",
+  whatsapp: "918527513666",
+  whatsappDisplay: "+91 85275 13666",
   social: {
     facebook: "https://www.facebook.com/capedecor/",
     instagram: "https://instagram.com/cape_decor",
