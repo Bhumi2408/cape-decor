@@ -1,4 +1,4 @@
-import { company, telHref, whatsappHref } from "@/data/site";
+import { company, mailHref, telHref, whatsappHref } from "@/data/site";
 import { PageHero } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -10,10 +10,11 @@ export const metadata = {
 };
 
 export default function ContactPage() {
+  // Whole card is the link; numbers/addresses are intentionally not shown.
   const cards = [
-    { Icon: Phone, title: "Call us", lines: company.phones.map((p) => ({ label: p, href: telHref(p) })) },
-    { Icon: Mail, title: "Email", lines: company.emails.map((e) => ({ label: e, href: `mailto:${e}` })) },
-    { Icon: WhatsApp, title: "WhatsApp", lines: [{ label: company.whatsappDisplay, href: whatsappHref(), external: true }] },
+    { Icon: Phone, title: "Call us", label: "Tap to call us", href: telHref() },
+    { Icon: Mail, title: "Email", label: "Tap to email us", href: mailHref() },
+    { Icon: WhatsApp, title: "WhatsApp", label: "Chat with us on WhatsApp", href: whatsappHref(), external: true },
   ];
 
   return (
@@ -23,11 +24,11 @@ export default function ContactPage() {
         crumbs={[{ label: "Contact" }]}
         eyebrow="Contact us"
         title={<>Let&apos;s talk about <em>your space</em></>}
-        intro="Visit our studio, call, or send an enquiry — we usually reply within a few hours."
+        intro="Visit us, call, or send an enquiry — we usually reply within a few hours."
       >
         <div className="flex flex-wrap gap-3">
-          <a href={telHref(company.phones[0])} className="btn btn-primary">
-            <Phone width={17} height={17} /> {company.phones[0]}
+          <a href={telHref()} className="btn btn-primary">
+            <Phone width={17} height={17} /> Call now
           </a>
           <a href="#locate" className="btn btn-ghost-light">
             <MapPin width={17} height={17} /> Locate us
@@ -37,29 +38,22 @@ export default function ContactPage() {
 
       <section className="container-x grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
         <div className="space-y-4">
-          {cards.map(({ Icon, title, lines }, i) => (
+          {cards.map(({ Icon, title, label, href, external }, i) => (
             <Reveal key={title} variant="left" delay={i * 100}>
-              <div className="lift group flex gap-5 rounded-[1.5rem] border border-line bg-paper p-6">
+              <a
+                href={href}
+                {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="lift group flex items-center gap-5 rounded-[1.5rem] border border-line bg-paper p-6 transition-colors hover:border-brand/40"
+              >
                 <span className="grid size-13 shrink-0 place-items-center rounded-2xl bg-plum text-brand-light transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
                   <Icon width={21} height={21} />
                 </span>
-                <div>
-                  <p className="font-display text-2xl text-ink">{title}</p>
-                  <ul className="mt-1 space-y-0.5">
-                    {lines.map((l) => (
-                      <li key={l.label}>
-                        <a
-                          href={l.href}
-                          {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                          className="break-all text-ink-soft transition-colors hover:text-brand"
-                        >
-                          {l.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+                <span className="flex-1">
+                  <span className="block font-display text-2xl text-ink">{title}</span>
+                  <span className="mt-1 block text-ink-soft transition-colors group-hover:text-brand">{label}</span>
+                </span>
+                <ArrowUpRight width={20} height={20} className="shrink-0 text-ink-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" />
+              </a>
             </Reveal>
           ))}
           <Reveal variant="left" delay={300}>
@@ -70,7 +64,7 @@ export default function ContactPage() {
                   <MapPin width={21} height={21} />
                 </span>
                 <div>
-                  <p className="font-display text-2xl">Visit the studio</p>
+                  <p className="font-display text-2xl">Visit Us</p>
                   <address className="mt-1 leading-relaxed text-white/70 not-italic">
                     {company.address.line1}
                     <br />

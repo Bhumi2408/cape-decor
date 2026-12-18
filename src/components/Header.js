@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { categories, company, nav, productsIn, telHref, whatsappHref } from "@/data/site";
+import { categories, company, mailHref, nav, productsIn, telHref, whatsappHref } from "@/data/site";
 import { ProductVisual } from "./ProductArt";
 import { ArrowRight, ArrowUpRight, ChevronDown, Close, Facebook, Instagram, Mail, Menu, Phone, Youtube } from "./Icons";
 
@@ -49,10 +49,10 @@ export default function Header() {
             Doors, Windows, Window Blinds &amp; Printed Wallpapers — crafted in New Delhi since {company.founded}
           </p>
           <div className="flex items-center gap-6">
-            <a href={telHref(company.phones[0])} className="flex items-center gap-2 transition-colors hover:text-brand-light">
+            <a href={telHref()} className="flex items-center gap-2 transition-colors hover:text-brand-light">
               <Phone width={14} height={14} /> {company.phones[0]}
             </a>
-            <a href={`mailto:${company.emails[0]}`} className="flex items-center gap-2 transition-colors hover:text-brand-light">
+            <a href={mailHref()} className="flex items-center gap-2 transition-colors hover:text-brand-light">
               <Mail width={14} height={14} /> {company.emails[0]}
             </a>
             <span className="h-4 w-px bg-white/20" />
@@ -200,7 +200,7 @@ export default function Header() {
             <a href={whatsappHref("Hello Cape Decor, I'd like a free quote.")} target="_blank" rel="noreferrer" className="btn btn-primary w-full">
               Get a Free Quote
             </a>
-            <a href={telHref(company.phones[0])} className="btn btn-ghost-light w-full">
+            <a href={telHref()} className="btn btn-ghost-light w-full">
               <Phone width={16} height={16} /> {company.phones[0]}
             </a>
           </div>

@@ -25,11 +25,11 @@ export default function ThankYouPage() {
           Your enquiry has reached the Cape Decor team. We usually reply within a few hours. Need us sooner? Call or WhatsApp us.
         </p>
         <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "850ms" }}>
-          <a href={telHref(company.phones[0])} className="btn btn-primary">
+          <a href={telHref()} className="btn btn-primary">
             <Phone width={17} height={17} /> {company.phones[0]}
           </a>
           <a href={whatsappHref()} target="_blank" rel="noreferrer" className="btn btn-ghost-light">
-            <WhatsApp width={17} height={17} /> {company.whatsappDisplay}
+            <WhatsApp width={17} height={17} /> WhatsApp us
           </a>
         </div>
         <div className="rise mt-6 flex justify-center gap-6 text-sm" style={{ animationDelay: "1000ms" }}>

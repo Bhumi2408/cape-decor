@@ -215,7 +215,7 @@ export default async function ProductPage({ params }) {
                 <a href={enquire} target="_blank" rel="noreferrer" className="btn btn-primary">
                   <WhatsApp width={18} height={18} /> WhatsApp us
                 </a>
-                <a href={telHref(company.phones[0])} className="btn btn-ghost-light">
+                <a href={telHref()} className="btn btn-ghost-light">
                   <Phone width={16} height={16} /> {company.phones[0]}
                 </a>
               </div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, company, nav, telHref, whatsappHref } from "@/data/site";
+import { categories, company, mailHref, nav, telHref, whatsappHref } from "@/data/site";
 import { Reveal } from "./motion";
 import { ArrowUpRight, Facebook, Instagram, Youtube, Mail, MapPin, Phone, WhatsApp } from "./Icons";
 
@@ -23,7 +23,7 @@ export default function Footer() {
               <WhatsApp width={18} height={18} /> Chat on WhatsApp
             </a>
             <Link href="/contact" className="btn btn-ghost-light">
-              Visit our studio
+              Visit Us
             </Link>
           </Reveal>
         </div>
@@ -84,21 +84,15 @@ export default function Footer() {
             <Phone width={18} height={18} className="mt-0.5 shrink-0 text-brand-light" />
             <span className="flex flex-col">
               {company.phones.map((p) => (
-                <a key={p} href={telHref(p)} className="transition-colors hover:text-white">{p}</a>
+                <a key={p} href={telHref()} className="transition-colors hover:text-white">{p}</a>
               ))}
             </span>
-          </li>
-          <li className="flex gap-3">
-            <WhatsApp width={18} height={18} className="mt-0.5 shrink-0 text-brand-light" />
-            <a href={whatsappHref()} target="_blank" rel="noreferrer" className="transition-colors hover:text-white">
-              {company.whatsappDisplay}
-            </a>
           </li>
           <li className="flex gap-3">
             <Mail width={18} height={18} className="mt-0.5 shrink-0 text-brand-light" />
             <span className="flex flex-col">
               {company.emails.map((e) => (
-                <a key={e} href={`mailto:${e}`} className="break-all transition-colors hover:text-white">{e}</a>
+                <a key={e} href={mailHref()} className="break-all transition-colors hover:text-white">{e}</a>
               ))}
             </span>
           </li>

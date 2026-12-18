@@ -65,7 +65,7 @@ const steps = [
     icon: "chat",
     title: "Consult",
     text: "Tell us about your space and how you live in it. We help you choose the right doors, windows, window blinds or printed wallpapers.",
-    points: ["Free consultation", "Samples & swatches", "Studio or site visit"],
+    points: ["Free consultation", "Samples & swatches", "Showroom or site visit"],
     img: "/products/home/step-consult.webp",
   },
   {

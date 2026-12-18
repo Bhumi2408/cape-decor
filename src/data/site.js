@@ -13,10 +13,10 @@ export const company = {
     line3: "New Delhi – 110041, India",
     landmark: "Near Metro Pillar No. 531",
   },
-  phones: ["+91 99109 56666"],
+  phones: ["+91 99109 56666", "+91 85275 13666"], // 2nd number is shown only in the footer
   emails: ["info@capedecor.com"],
-  whatsapp: "918527513666",
-  whatsappDisplay: "+91 85275 13666",
+  whatsapp: "919910956666", // every call & WhatsApp click goes to 99109 56666
+  emailInbox: "jg.capedecor@gmail.com", // all email links deliver here
   social: {
     facebook: "https://www.facebook.com/capedecor/",
     instagram: "https://instagram.com/cape_decor",
@@ -29,7 +29,10 @@ export const company = {
   },
 };
 
-export const telHref = (phone) => `tel:${phone.replace(/\s/g, "")}`;
+export const mailHref = () => `mailto:${company.emailInbox}`;
+
+// Every call link dials the primary number, whichever number is displayed.
+export const telHref = () => `tel:${company.phones[0].replace(/\s/g, "")}`;
 
 export const whatsappHref = (text = "Hello Cape Decor, I'd like to know more about your products.") =>
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
